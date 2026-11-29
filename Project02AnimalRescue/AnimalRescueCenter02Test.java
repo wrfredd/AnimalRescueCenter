@@ -59,6 +59,13 @@ class Animal
 	{
 		return dailyFoodAmount;
 	}
+	/**
+	 * Calculates animal weekly food Amount
+	 * @return double weeklyFood Amount
+	 */
+	/**
+	 * @return
+	 */
 	public double calculateWeeklyFood()
 	{
 		double weeklyFoodAmount = dailyFoodAmount*7;
@@ -68,6 +75,9 @@ class Animal
 	 * determines what weight category animal falls in 
 	 */
 	
+	/**
+	 * @return weight category
+	 */
 	public  String determineWeightCategory()
 	{
 		String weightCategory  = "selection";
@@ -95,6 +105,10 @@ class Animal
 		return weightCategory ;
 
 	}
+	/**
+	 *  Display  summary of a animal  containing the following information
+	 *  name,species, weight, weight category, daily food amount, and weekly food amount 
+	 */
 	public void displayAnimalAnalysis()
 	{
 		System.out.printf("\nAnimal Name: %s\n", name);
