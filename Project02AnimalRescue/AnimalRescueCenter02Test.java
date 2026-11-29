@@ -27,11 +27,12 @@ public class AnimalRescueCenter02Test {
 		System.out.print(rescueCenter.getRescueName());
 		System.out.print(rescueCenter.getAnimalCount());
 		
-		
+		System.out.printf( "\ntotal weeekly food amount : %.2f cups",rescueCenter.calculateTotalWeeklyFood());
 	
-	
+		System.out.printf( "\ntotal daily average  food amount : %.2f cups",rescueCenter.calculateAverageDailyFood());
 		animal1.displayAnimalAnalysis();
 		
+		rescueCenter.displayAnimalResults();
 	} // end of Main
 	
 
@@ -57,6 +58,12 @@ class RescueCenter
 	{
 		return animalCount;
 	}
+	/**
+	 * add an animal to the rescue center 
+	 * if rescue is full will notified employee what animal not enter and that rescue is
+	 * at max compasity
+	 * @param animal enter into animals array
+	 */
 	public void addAnimal(Animal animal)
 	{
 		if (animalCount < animals.length)
@@ -68,6 +75,43 @@ class RescueCenter
 			System.out.printf("\n%s is full. Can not add %s\n", rescueName,animal.getName());
 		}
 	}
+	
+	/**
+	 * calculated the amount of food needed for  a week at rescue center
+	 * @return total weekly food amount for rescue center
+	 */
+	public double calculateTotalWeeklyFood()
+	{
+		double totalWeeklyFoodAmount = 0;
+		for (int count = 0; count < animalCount; count++)
+		{
+			totalWeeklyFoodAmount += animals[count].calculateWeeklyFood();
+		}
+		
+		return totalWeeklyFoodAmount;
+	}
+	/**
+	 *  calculates the aver daily food for rescue
+	 * @return  rescue center daily average food amount
+	 */
+	public double calculateAverageDailyFood()
+	{
+		double dailyTotalFoodAmount = 0;
+		for (int count = 0; count < animalCount; count++)
+		{
+			dailyTotalFoodAmount += animals[count].getDailyFoodAmount();
+		}
+		double averageDailyFoodAmount= dailyTotalFoodAmount/animalCount;
+		return averageDailyFoodAmount;
+	}
+	public void displayAnimalResults()
+	{
+		
+		for (int count = 0; count < animalCount; count++)
+			animals[count].displayAnimalAnalysis();
+	}
+	
+	
 	
 }// end of RescueCenter Class
 /**
