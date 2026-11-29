@@ -12,21 +12,33 @@ public class AnimalRescueCenter02Test {
 	 */
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
+		
+		RescueCenter rescueCenter = new RescueCenter("Safe Haven", 4);
+		
 	
 		Animal animal1 = new Animal("rex","dog",49.95,3.5);
-		System.out.printf ("\nanimal name: %s",animal1.getName());
-		System.out.printf ("\nanimal species: %s",animal1.getSpecies());
-		System.out.printf ("\nanimal weight: %.2f Pounds",animal1.getWeight());
-		System.out.printf ("\nanimal Daily Food Amount :: %.2f Cups",animal1.getDailyFoodAmount());
-		System.out.printf ("\nanimal Weekly Food Amount :: %.2f Cups",animal1.calculateWeeklyFood());
-		System.out.printf ("\nanimal Weight Catagory :: %s",animal1.determineWeightCategory());
-		
 		animal1.displayAnimalAnalysis();
 		
 	} // end of Main
 	
 
 } // end of Class
+class RescueCenter
+{
+	private String rescueName;
+	private Animal[] animals;
+	private int animalCount;
+	
+	public RescueCenter (String rescueName,  int maxAnimals)
+	{
+		this.rescueName= rescueName;
+		this.animals= new Animal[maxAnimals];
+				
+	}
+}
+/**
+ *
+ */
 class Animal
 {
 	private String name;
@@ -119,9 +131,6 @@ class Animal
 		System.out.println ("----------------------------------------");
 		
 	}
-	
-			
-		
 	
 	
 }// end of Animal Class
