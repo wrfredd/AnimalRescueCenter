@@ -13,26 +13,28 @@ public class AnimalRescueCenter02Test {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
-		RescueCenter rescueCenter = new RescueCenter("Safe Haven", 4);
+		RescueCenter rescue = new RescueCenter("Safe Haven", 4);
 		Animal animal1 = new Animal("rex","rat",49.95,3.5);
 		Animal animal2 = new Animal("tex","dog",60,7);
 		Animal animal3 = new Animal("bex","cat",49.95,9.5);
 		Animal animal4 = new Animal("lex","dog",10,15);
 		Animal animal5 = new Animal("fex","dog",80,8);
-		rescueCenter.addAnimal(animal1);
-		rescueCenter.addAnimal(animal2);
-		rescueCenter.addAnimal(animal3);
-		rescueCenter.addAnimal(animal4);
-		rescueCenter.addAnimal(animal5);
-		System.out.print(rescueCenter.getRescueName());
-		System.out.print(rescueCenter.getAnimalCount());
+		rescue.addAnimal(animal1);
+		rescue.addAnimal(animal2);
+		rescue.addAnimal(animal3);
+		rescue.addAnimal(animal4);
+		rescue.addAnimal(animal5);
+		System.out.print(rescue.getRescueName());
+		System.out.print(rescue.getAnimalCount());
 		
-		System.out.printf( "\ntotal weeekly food amount : %.2f cups",rescueCenter.calculateTotalWeeklyFood());
-	
-		System.out.printf( "\ntotal daily average  food amount : %.2f cups",rescueCenter.calculateAverageDailyFood());
-		animal1.displayAnimalAnalysis();
+		System.out.printf( "\ntotal weeekly food amount : %.2f cups",rescue.calculateTotalWeeklyFood());
+	    double average = rescue.calculateAverageDailyFood();
+		System.out.printf( "\ntotal daily average  food amount : %.2f cups",rescue.calculateAverageDailyFood());
+
 		
-		rescueCenter.displayAnimalResults();
+		rescue.displayAnimalResults();
+		
+		rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
 	} // end of Main
 	
 
@@ -104,11 +106,35 @@ class RescueCenter
 		double averageDailyFoodAmount= dailyTotalFoodAmount/animalCount;
 		return averageDailyFoodAmount;
 	}
+	
+	
+	/**
+	 * displays summary of all animals in rescue and the name of rescue ,  max compasity of rescue and current number of animals
+	 */
 	public void displayAnimalResults()
 	{
+		System.out.println("\n========== " + rescueName +" Summary ==========");
+		System.out.println("Rescue Name:"+ rescueName);
+		System.out.println("Maximum number of animals: " + animals.length);
+		System.out.println("Current Number Of Animals: " + animalCount);
+		
 		
 		for (int count = 0; count < animalCount; count++)
+		{
 			animals[count].displayAnimalAnalysis();
+		}
+	}
+	
+	public void displayAnimalsAtOrAboveAverageDailyFood(double average)
+	{
+		for (int count = 0; count < animalCount; count++)
+		{
+			if (animals[count].getDailyFoodAmount() >= average)
+			{
+
+				System.out.println ( animals[count].getName()+":"+animals[count].getDailyFoodAmount()+" cups");
+			} 
+		} 
 	}
 	
 	
