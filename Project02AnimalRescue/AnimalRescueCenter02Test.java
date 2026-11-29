@@ -20,6 +20,9 @@ public class AnimalRescueCenter02Test {
 		System.out.printf ("\nanimal Daily Food Amount :: %.2f Cups",animal1.getDailyFoodAmount());
 		System.out.printf ("\nanimal Weekly Food Amount :: %.2f Cups",animal1.calculateWeeklyFood());
 		System.out.printf ("\nanimal Weight Catagory :: %s",animal1.determineWeightCategory());
+		
+		animal1.displayAnimalAnalysis();
+		
 	} // end of Main
 	
 
@@ -62,33 +65,45 @@ class Animal
 		return weeklyFoodAmount;
 	}
 	/**
-	 * determies what weight catagory animal falls in 
+	 * determines what weight category animal falls in 
 	 */
 	
 	public  String determineWeightCategory()
 	{
-		String category = "selection";
-		final double small = 20;
-		final double medium = 50;
-		final double large = 100;
+		String weightCategory  = "selection";
+		
+		// MINAMAL WEIGHT FOR WEIGHT CATEGORY
+		final double MEDIUMMIN= 20;
+		final double LARGEMIN = 50;
+		final double XTRALARGEMIN = 100;
 		
 			
-		if (weight < small)
+		if (weight < MEDIUMMIN)
 		{
-			category = "Small";
-		} else if (weight < medium)
+			weightCategory = "Small";
+		} else if (weight < LARGEMIN)
 		{
-			category = "Medium";
-		} else if (weight <large)
+			weightCategory  = "Medium";
+		} else if (weight < XTRALARGEMIN )
 		{
-			category = "Large";
+			weightCategory  = "Large";
 		} else
 		{
-			category = "Extra Large";
+			weightCategory  = "Extra Large";
 		}
 
-		return category;
+		return weightCategory ;
 
+	}
+	public void displayAnimalAnalysis()
+	{
+		System.out.printf("\nAnimal Name: %s\n", name);
+		System.out.printf("Animal Weight: %.2f lbs\n", weight);
+		System.out.printf("Weight Category: %s\n",determineWeightCategory() );
+		System.out.printf("Daily Food Amount: %.2f cups\n",dailyFoodAmount );
+		System.out.printf("Weekly Food Amount: %.2f cups\n",calculateWeeklyFood() );
+		System.out.println ("----------------------------------------");
+		
 	}
 	
 			
