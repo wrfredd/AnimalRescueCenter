@@ -14,15 +14,29 @@ public class AnimalRescueCenter02Test {
 		// TODO Auto-generated method stub
 		
 		RescueCenter rescueCenter = new RescueCenter("Safe Haven", 4);
+		Animal animal1 = new Animal("rex","rat",49.95,3.5);
+		Animal animal2 = new Animal("tex","dog",60,7);
+		Animal animal3 = new Animal("bex","cat",49.95,9.5);
+		Animal animal4 = new Animal("lex","dog",10,15);
+		Animal animal5 = new Animal("fex","dog",80,8);
+		rescueCenter.addAnimal(animal1);
+		rescueCenter.addAnimal(animal2);
+		rescueCenter.addAnimal(animal3);
+		rescueCenter.addAnimal(animal4);
+		rescueCenter.addAnimal(animal5);
+		System.out.print(rescueCenter.getRescueName());
+		System.out.print(rescueCenter.getAnimalCount());
+		
 		
 	
-		Animal animal1 = new Animal("rex","dog",49.95,3.5);
+	
 		animal1.displayAnimalAnalysis();
 		
 	} // end of Main
 	
 
-} // end of Class
+} // end of  Public Class
+
 class RescueCenter
 {
 	private String rescueName;
@@ -35,9 +49,29 @@ class RescueCenter
 		this.animals= new Animal[maxAnimals];
 				
 	}
-}
+	public String getRescueName()
+	{
+		return rescueName;
+	}
+	public int getAnimalCount()
+	{
+		return animalCount;
+	}
+	public void addAnimal(Animal animal)
+	{
+		if (animalCount < animals.length)
+		{
+			this.animals[animalCount] = animal;
+			++animalCount;
+		} else
+		{
+			System.out.printf("\n%s is full. Can not add %s\n", rescueName,animal.getName());
+		}
+	}
+	
+}// end of RescueCenter Class
 /**
- *
+ * Creates and Animal object that holds the animal's name, Species, weight and daily food amount
  */
 class Animal
 {
@@ -124,6 +158,7 @@ class Animal
 	public void displayAnimalAnalysis()
 	{
 		System.out.printf("\nAnimal Name: %s\n", name);
+		System.out.printf("Species: %s\n",species);
 		System.out.printf("Animal Weight: %.2f lbs\n", weight);
 		System.out.printf("Weight Category: %s\n",determineWeightCategory() );
 		System.out.printf("Daily Food Amount: %.2f cups\n",dailyFoodAmount );
