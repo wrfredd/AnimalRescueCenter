@@ -1,0 +1,50 @@
+========== Animal Second Chance Rescue Summary ==========
+Rescue Name:Safe Haven
+Maximum number of animals: 4
+Current Number Of animals: 4
+
+Animal Name: rex
+Species: rat
+Animal Weight: 49.95 lbs
+Weight Category: Medium
+Daily Food Amount: 3.50 cups
+Weekly Food Amount: 24.50 cups
+
+----------------------------------------
+
+Animal Name: tex
+Species: dog
+Animal Weight: 60.00 lbs
+Weight Category: Large
+Daily Food Amount: 7.00 cups
+Weekly Food Amount: 49.00 cups
+
+----------------------------------------
+
+Animal Name: bex
+Species: cat
+Animal Weight: 49.95 lbs
+Weight Category: Medium
+Daily Food Amount: 9.50 cups
+Weekly Food Amount: 66.50 cups
+
+----------------------------------------
+
+Animal Name: lex
+Species: dog
+Animal Weight: 10.00 lbs
+Weight Category: Small
+Daily Food Amount: 15.00 cups
+Weekly Food Amount: 105.00 cups
+
+----------------------------------------
+
+========================================
+
+========== Safe Haven Food Analysis ==========
+Total number of animals: 4
+Total weekly food required: 245.00 cups
+Average daily food amount: 8.75 cups
+Animals at or above the average daily food amount:
+bex: 9.5 cups
+lex: 15.0 cups
