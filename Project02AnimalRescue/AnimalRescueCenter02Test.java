@@ -40,6 +40,15 @@ public class AnimalRescueCenter02Test {
 		rescue.displayAnimalResults();
 		
 		rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
+		try
+		{
+		
+		
+		rescue.writeAnimalsToFile(rescue.getRescueName());
+	} catch (FileNotFoundException exception)
+	{
+		System.out.println("Error: Unable to find file ");
+	}
 	} // end of Main
 	
 
@@ -132,6 +141,7 @@ class RescueCenter
 	
 	public void displayAnimalsAtOrAboveAverageDailyFood(double average)
 	{
+		System.out.println("Animals at or above the average daily food amount:");
 		for (int count = 0; count < animalCount; count++)
 		{
 			if (animals[count].getDailyFoodAmount() >= average)
@@ -158,7 +168,7 @@ class RescueCenter
 			fileWriter.printf("Weight Category: %s\n",animals[count].determineWeightCategory() );
 			fileWriter.printf("Daily Food Amount: %.2f cups\n",animals[count].getDailyFoodAmount() );
 			fileWriter.printf("Weekly Food Amount: %.2f cups\n",animals[count].calculateWeeklyFood() );
-			fileWriter.println ("----------------------------------------\n");
+			fileWriter.println ("\n----------------------------------------\n");
 			
 		}
 		fileWriter.println("========================================");
@@ -166,12 +176,13 @@ class RescueCenter
 		fileWriter.println("Total number of animals: " + animalCount);
 		fileWriter.printf("Total weekly food required: %.2f cups%n", calculateTotalWeeklyFood());
 		fileWriter.printf("Average daily food amount: %.2f cups%n",calculateAverageDailyFood());
+		fileWriter.println("Animals at or above the average daily food amount:");
 			for (int count = 0; count < animalCount; count++)
 			{
 				if (animals[count].getDailyFoodAmount() >= calculateAverageDailyFood())
 				{
 
-					fileWriter.println ( animals[count].getName()+":"+animals[count].getDailyFoodAmount()+" cups");
+					fileWriter.println ( animals[count].getName()+": "+animals[count].getDailyFoodAmount()+" cups");
 				} 
 			} 
 		
