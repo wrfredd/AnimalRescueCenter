@@ -50,6 +50,7 @@ public class AnimalRescueCenter02Test {
 		System.out.println("Error: Unable to find file ");
 	}
 	} // end of Main
+
 	
 
 } // end of  Public Class
@@ -151,6 +152,11 @@ class RescueCenter
 			} 
 		} 
 	}
+	/**
+	 * saves  rescue center animal details and food analysis report under rescue center name
+	 * @param fileName
+	 * @throws FileNotFoundException
+	 */
 	public void writeAnimalsToFile (String fileName) throws FileNotFoundException
 	{
 		File outputFile = new File(fileName);
@@ -186,11 +192,11 @@ class RescueCenter
 				} 
 			} 
 		
-			System.out.println("========================================");
+			System.out.println("========================================\n\n");
 
 			
 		fileWriter.close();
-		System.out.println("Data written to file: " + outputFile.getAbsolutePath());	
+		System.out.println("Results written to file:\n" + outputFile.getAbsolutePath());	
 	}
 	
 	
