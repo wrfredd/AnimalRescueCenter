@@ -32,7 +32,7 @@ public class Project02AnimalRescue
 		displayProgramSummary();
 
 		// ===== TEST 2 =====
-		fileName = "rescue2.txt";
+		 fileName = "rescue2.txt";
 		try
 		{
 			RescueCenter rescue = new RescueCenter("Second Chance Rescue", 3);
@@ -46,7 +46,7 @@ public class Project02AnimalRescue
 		}
 
 		System.out.println("\nEnd of program");
-	}
+	}//end of main
 
 	// ================= SETUP =================
 	public static void rescueSetUp(String fileName, RescueCenter rescue) throws FileNotFoundException
@@ -99,7 +99,8 @@ public class Project02AnimalRescue
 		System.out.println("Calculates average daily and total weekly food");
 		System.out.println("Writes rescue information and analysis to a file");
 	}
-}
+
+}//end of pulic class
 
 //================= ANIMAL CLASS =================
 /**
@@ -194,12 +195,8 @@ class Animal
 		System.out.printf("Daily Food Amount: %.2f cups\n",dailyFoodAmount );
 		System.out.printf("Weekly Food Amount: %.2f cups\n",calculateWeeklyFood() );
 		System.out.println ("----------------------------------------");
-		
-	}
-	
-	
-	
-	
+	}	
+
 }// end of Animal Class
 
 //================= RESCUE CENTER CLASS =================
