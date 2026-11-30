@@ -1,0 +1,60 @@
+========== Animal Second Chance Rescue Summary ==========
+Rescue Name:Happy Tails Rescue
+Maximum number of animals: 5
+Current Number Of animals: 5
+
+Animal Name: Ray
+Species: Dog
+Animal Weight: 52.00 lbs
+Weight Category: Large
+Daily Food Amount: 6.99 cups
+Weekly Food Amount: 48.93 cups
+
+----------------------------------------
+
+Animal Name: Felix
+Species: CAT
+Animal Weight: 21.00 lbs
+Weight Category: Medium
+Daily Food Amount: 0.45 cups
+Weekly Food Amount: 3.15 cups
+
+----------------------------------------
+
+Animal Name: Ava
+Species: Rabbit
+Animal Weight: 3.00 lbs
+Weight Category: Small
+Daily Food Amount: 1.00 cups
+Weekly Food Amount: 7.00 cups
+
+----------------------------------------
+
+Animal Name: Kody
+Species: Dog
+Animal Weight: 115.15 lbs
+Weight Category: Extra Large
+Daily Food Amount: 8.00 cups
+Weekly Food Amount: 56.00 cups
+
+----------------------------------------
+
+Animal Name: Kai
+Species: Snake
+Animal Weight: 78.56 lbs
+Weight Category: Large
+Daily Food Amount: 5.60 cups
+Weekly Food Amount: 39.20 cups
+
+----------------------------------------
+
+========================================
+
+========== Happy Tails Rescue Food Analysis ==========
+Total number of animals: 5
+Total weekly food required: 154.28 cups
+Average daily food amount: 4.41 cups
+Animals at or above the average daily food amount:
+Ray: 6.99 cups
+Kody: 8.0 cups
+Kai: 5.6 cups
