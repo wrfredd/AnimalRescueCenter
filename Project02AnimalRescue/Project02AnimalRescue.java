@@ -149,17 +149,16 @@ class Animal
 		return weeklyFoodAmount;
 	}
 	/**
-	 * determines what weight category animal falls in 
-	 */
+	 * determines what weight category animal's weight falls under
 	
 	/**
-	 * @return weight category
+	 * @return string  weight category
 	 */
 	public  String determineWeightCategory()
 	{
 		String weightCategory  = "selection";
 		
-		// MINAMAL WEIGHT FOR WEIGHT CATEGORY
+		// MINAMAL WEIGHT FOR each WEIGHT CATEGORY
 		final double MEDIUMMIN= 20;
 		final double LARGEMIN = 50;
 		final double XTRALARGEMIN = 100;
@@ -224,7 +223,7 @@ class RescueCenter
 	/**
 	 * add an animal to the rescue center 
 	 * if rescue is full will notified employee what animal not enter and that rescue is
-	 * at max compasity
+	 * at max compassity
 	 * @param animal enter into animals array
 	 */
 	public void addAnimal(Animal animal)
@@ -254,8 +253,8 @@ class RescueCenter
 		return totalWeeklyFoodAmount;
 	}
 	/**
-	 *  calculates the aver daily food for rescue
-	 * @return  rescue center daily average food amount
+	 *  calculates the average daily food amount for rescue
+	 * @return  double  rescue center daily average food amount
 	 */
 	public double calculateAverageDailyFood()
 	{
@@ -270,7 +269,10 @@ class RescueCenter
 	
 	
 	/**
-	 * displays summary of all animals in rescue and the name of rescue ,  max compasity of rescue and current number of animals
+	 * displays summary of all animals in rescue and the name of rescue ,  max number of animals rescue  and current number of animalsin rescye
+	 */
+	/**
+	 * 
 	 */
 	public void displayAnimalResults()
 	{
@@ -286,6 +288,10 @@ class RescueCenter
 		}
 	}
 	
+	/**
+	 *  Determines and prints out the name and daily food amount of all animals that are at or above dailyfoodAverage
+	 * @param  double the dailyAverageFoodAmount for rescue
+	 */
 	public void displayAnimalsAtOrAboveAverageDailyFood(double average)
 	{
 		System.out.println("Animals at or above the average daily food amount:");
@@ -299,7 +305,7 @@ class RescueCenter
 		} 
 	}
 	/**
-	 * saves  rescue center animal details and food analysis report under rescue center name
+	 * saves to file  rescue center animal details and food analysis report under rescue center name
 	 * @param fileName
 	 * @throws FileNotFoundException
 	 */
