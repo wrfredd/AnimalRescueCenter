@@ -5,6 +5,11 @@
 /**
  * 
  */
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
 public class AnimalRescueCenter02Test {
 
 	/**
@@ -136,6 +141,46 @@ class RescueCenter
 			} 
 		} 
 	}
+	public void writeAnimalsToFile (String fileName) throws FileNotFoundException
+	{
+		File outputFile = new File(fileName);
+		PrintWriter fileWriter = new PrintWriter(fileName);
+		fileWriter.println("========== Animal Second Chance Rescue Summary ==========");
+		fileWriter.println("Rescue Name:"+ rescueName);
+		fileWriter.println("Maximum number of animals: " + animals.length);
+		fileWriter.println("Current Number Of animals: " + animalCount+"\n");
+			for (int count = 0; count < animalCount; count++)
+		{
+		
+			fileWriter.printf("Animal Name: %s\n", animals[count].getName());
+			fileWriter.printf("Species: %s\n",animals[count].getSpecies());
+			fileWriter.printf("Animal Weight: %.2f lbs\n", animals[count].getWeight());
+			fileWriter.printf("Weight Category: %s\n",animals[count].determineWeightCategory() );
+			fileWriter.printf("Daily Food Amount: %.2f cups\n",animals[count].getDailyFoodAmount() );
+			fileWriter.printf("Weekly Food Amount: %.2f cups\n",animals[count].calculateWeeklyFood() );
+			fileWriter.println ("----------------------------------------\n");
+			
+		}
+		fileWriter.println("========================================");
+		fileWriter.println("\n========== " + rescueName + " Food Analysis ==========");
+		fileWriter.println("Total number of animals: " + animalCount);
+		fileWriter.printf("Total weekly food required: %.2f cups%n", calculateTotalWeeklyFood());
+		fileWriter.printf("Average daily food amount: %.2f cups%n",calculateAverageDailyFood());
+			for (int count = 0; count < animalCount; count++)
+			{
+				if (animals[count].getDailyFoodAmount() >= calculateAverageDailyFood())
+				{
+
+					fileWriter.println ( animals[count].getName()+":"+animals[count].getDailyFoodAmount()+" cups");
+				} 
+			} 
+		
+			System.out.println("========================================");
+
+			
+		fileWriter.close();
+		System.out.println("Data written to file: " + outputFile.getAbsolutePath());	
+	}
 	
 	
 	
@@ -236,6 +281,8 @@ class Animal
 		System.out.println ("----------------------------------------");
 		
 	}
+	
+	
 	
 	
 }// end of Animal Class
