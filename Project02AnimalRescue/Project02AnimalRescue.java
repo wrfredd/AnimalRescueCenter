@@ -141,9 +141,7 @@ class Animal
 	 * Calculates animal weekly food Amount
 	 * @return double weeklyFood Amount
 	 */
-	/**
-	 * @return
-	 */
+	
 	public double calculateWeeklyFood()
 	{
 		double weeklyFoodAmount = dailyFoodAmount*7;
@@ -205,4 +203,152 @@ class Animal
 }// end of Animal Class
 
 //================= RESCUE CENTER CLASS =================
+
+class RescueCenter
+{
+	private String rescueName;
+	private Animal[] animals;
+	private int animalCount;
+	
+	public RescueCenter (String rescueName,  int maxAnimals)
+	{
+		this.rescueName= rescueName;
+		this.animals= new Animal[maxAnimals];
+				
+	}
+	public String getRescueName()
+	{
+		return rescueName;
+	}
+	public int getAnimalCount()
+	{
+		return animalCount;
+	}
+	/**
+	 * add an animal to the rescue center 
+	 * if rescue is full will notified employee what animal not enter and that rescue is
+	 * at max compasity
+	 * @param animal enter into animals array
+	 */
+	public void addAnimal(Animal animal)
+	{
+		if (animalCount < animals.length)
+		{
+			this.animals[animalCount] = animal;
+			++animalCount;
+		} else
+		{
+			System.out.printf("\n%s is full. Can not add %s\n", rescueName,animal.getName());
+		}
+	}
+	
+	/**
+	 * calculated the amount of food needed for  a week at rescue center
+	 * @return total weekly food amount for rescue center
+	 */
+	public double calculateTotalWeeklyFood()
+	{
+		double totalWeeklyFoodAmount = 0;
+		for (int count = 0; count < animalCount; count++)
+		{
+			totalWeeklyFoodAmount += animals[count].calculateWeeklyFood();
+		}
+		
+		return totalWeeklyFoodAmount;
+	}
+	/**
+	 *  calculates the aver daily food for rescue
+	 * @return  rescue center daily average food amount
+	 */
+	public double calculateAverageDailyFood()
+	{
+		double dailyTotalFoodAmount = 0;
+		for (int count = 0; count < animalCount; count++)
+		{
+			dailyTotalFoodAmount += animals[count].getDailyFoodAmount();
+		}
+		double averageDailyFoodAmount= dailyTotalFoodAmount/animalCount;
+		return averageDailyFoodAmount;
+	}
+	
+	
+	/**
+	 * displays summary of all animals in rescue and the name of rescue ,  max compasity of rescue and current number of animals
+	 */
+	public void displayAnimalResults()
+	{
+		System.out.println("\n========== " + rescueName +" Summary ==========");
+		System.out.println("Rescue Name:"+ rescueName);
+		System.out.println("Maximum number of animals: " + animals.length);
+		System.out.println("Current Number Of Animals: " + animalCount);
+		
+		
+		for (int count = 0; count < animalCount; count++)
+		{
+			animals[count].displayAnimalAnalysis();
+		}
+	}
+	
+	public void displayAnimalsAtOrAboveAverageDailyFood(double average)
+	{
+		System.out.println("Animals at or above the average daily food amount:");
+		for (int count = 0; count < animalCount; count++)
+		{
+			if (animals[count].getDailyFoodAmount() >= average)
+			{
+
+				System.out.println ( animals[count].getName()+":"+animals[count].getDailyFoodAmount()+" cups");
+			} 
+		} 
+	}
+	/**
+	 * saves  rescue center animal details and food analysis report under rescue center name
+	 * @param fileName
+	 * @throws FileNotFoundException
+	 */
+	public void writeAnimalsToFile (String fileName) throws FileNotFoundException
+	{
+		File outputFile = new File(fileName);
+		PrintWriter fileWriter = new PrintWriter(fileName);
+		fileWriter.println("========== Animal Second Chance Rescue Summary ==========");
+		fileWriter.println("Rescue Name:"+ rescueName);
+		fileWriter.println("Maximum number of animals: " + animals.length);
+		fileWriter.println("Current Number Of animals: " + animalCount+"\n");
+			for (int count = 0; count < animalCount; count++)
+		{
+		
+			fileWriter.printf("Animal Name: %s\n", animals[count].getName());
+			fileWriter.printf("Species: %s\n",animals[count].getSpecies());
+			fileWriter.printf("Animal Weight: %.2f lbs\n", animals[count].getWeight());
+			fileWriter.printf("Weight Category: %s\n",animals[count].determineWeightCategory() );
+			fileWriter.printf("Daily Food Amount: %.2f cups\n",animals[count].getDailyFoodAmount() );
+			fileWriter.printf("Weekly Food Amount: %.2f cups\n",animals[count].calculateWeeklyFood() );
+			fileWriter.println ("\n----------------------------------------\n");
+			
+		}
+		fileWriter.println("========================================");
+		fileWriter.println("\n========== " + rescueName + " Food Analysis ==========");
+		fileWriter.println("Total number of animals: " + animalCount);
+		fileWriter.printf("Total weekly food required: %.2f cups%n", calculateTotalWeeklyFood());
+		fileWriter.printf("Average daily food amount: %.2f cups%n",calculateAverageDailyFood());
+		fileWriter.println("Animals at or above the average daily food amount:");
+			for (int count = 0; count < animalCount; count++)
+			{
+				if (animals[count].getDailyFoodAmount() >= calculateAverageDailyFood())
+				{
+
+					fileWriter.println ( animals[count].getName()+": "+animals[count].getDailyFoodAmount()+" cups");
+				} 
+			} 
+		
+			System.out.println("========================================\n\n");
+
+			
+		fileWriter.close();
+		System.out.println("Results written to file:\n" + outputFile.getAbsolutePath());	
+	}
+	
+	
+	
+}// end of RescueCenter Class
 
